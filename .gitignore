@@ -1,0 +1,37 @@
+# ── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+
+# ── Build output ──────────────────────────────────────────────────────────────
+dist/
+dist-electron/
+
+# ── Environment variables (JANGAN di-push ke GitHub!) ────────────────────────
+.env
+.env.local
+.env.production
+
+# ── Vite cache ────────────────────────────────────────────────────────────────
+.vite/
+
+# ── Logs & Internal Notes ────────────────────────────────────────────────────
+*.log
+logs/
+anti-slop/
+
+# ── Binary tools (terlalu besar untuk Git) ───────────────────────────────────
+bin/ffmpeg.exe
+bin/ffprobe.exe
+bin/yt-dlp.exe
+bin/ytdlp_version.txt
+bin/last_check.txt
+
+# ── OS files ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user

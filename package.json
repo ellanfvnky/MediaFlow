@@ -1,0 +1,69 @@
+{
+  "name": "mediaflow",
+  "version": "4.1.0",
+  "description": "Professional Audio Conversion & Downloader — YouTube, TikTok, SoundCloud to MP3/MP4",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build:vite": "vite build",
+    "build": "npm run build:vite && electron-builder",
+    "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.mediaflow.app",
+    "productName": "MediaFlow",
+    "icon": "public/icon.ico",
+    "publish": {
+      "provider": "github",
+      "owner": "ellanfvnky",
+      "repo": "MediaFlow"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico"
+    },
+    "extraResources": [
+      {
+        "from": "bin/",
+        "to": "bin/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/**/*",
+      "package.json"
+    ]
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "electron-updater": "^6.1.7",
+    "framer-motion": "^13.1.0",
+    "lucide-react": "^1.14.0",
+    "node-id3": "^0.2.9",
+    "piexifjs": "^1.0.6",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "wavesurfer.js": "^7.12.11"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "autoprefixer": "^10.4.14",
+    "concurrently": "^8.2.0",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.3.2",
+    "vite": "^5.0.0",
+    "wait-on": "^7.2.0"
+  }
+}
