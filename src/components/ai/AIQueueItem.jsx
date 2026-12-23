@@ -111,22 +111,31 @@ export default function AIQueueItem({ job, onCancel, onRemove }) {
       )}
 
       {/* Results */}
-      {isCompleted && job.resultFiles && (
-        <div className="mt-4 pt-3 border-t border-[#E5E7EB]">
-          <StemMixerPlayer
-            instPath={job.resultFiles.instrumentalPath}
-            vocPath={job.resultFiles.vocalsPath}
-            format={ext.toUpperCase()}
-            onSaveInst={job.resultFiles.instrumentalPath
-              ? () => handleSaveStem(job.resultFiles.instrumentalPath, `Instrumental.${ext}`)
-              : null}
-            onSaveVoc={job.resultFiles.vocalsPath
-              ? () => handleSaveStem(job.resultFiles.vocalsPath, `Vocals.${ext}`)
-              : null}
-            onNewSong={() => onRemove(job.id)}
-          />
-        </div>
-      )}
+      {isCompleted && job.resultFiles && (() => {
+        const stemTag = (p, fallback) => {
+          const base = (p || '').split(/[/\\]/).pop() || ''
+          const m = base.match(/_\(([^)]+)\)_/)
+          return (m && m[1] ? m[1].trim().replace(/\s+/g, '_') : fallback)
+        }
+        const instTag = stemTag(job.resultFiles.instrumentalPath, 'Instrumental')
+        const vocTag  = stemTag(job.resultFiles.vocalsPath, 'Vocals')
+        return (
+          <div className="mt-4 pt-3 border-t border-[#E5E7EB]">
+            <StemMixerPlayer
+              instPath={job.resultFiles.instrumentalPath}
+              vocPath={job.resultFiles.vocalsPath}
+              format={ext.toUpperCase()}
+              onSaveInst={job.resultFiles.instrumentalPath
+                ? () => handleSaveStem(job.resultFiles.instrumentalPath, `${instTag}.${ext}`)
+                : null}
+              onSaveVoc={job.resultFiles.vocalsPath
+                ? () => handleSaveStem(job.resultFiles.vocalsPath, `${vocTag}.${ext}`)
+                : null}
+              onNewSong={() => onRemove(job.id)}
+            />
+          </div>
+        )
+      })()}
     </div>
   )
 }

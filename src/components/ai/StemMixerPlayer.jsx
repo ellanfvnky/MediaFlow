@@ -41,6 +41,46 @@ function fmtTime(sec) {
   return `${m}:${String(s).padStart(2, '0')}`
 }
 
+function extractStemName(filePath) {
+  if (!filePath) return ''
+  const base = filePath.split(/[/\\]/).pop() || ''
+  const m = base.match(/_\(([^)]+)\)_/)
+  if (m && m[1]) return m[1].trim()
+  return ''
+}
+
+function getStemLabels(instPath, vocPath, t) {
+  const rawInst = extractStemName(instPath)
+  const rawVoc  = extractStemName(vocPath)
+  const isVocalPair = !rawVoc || /^vocals?$/i.test(rawVoc)
+
+  if (isVocalPair && (!rawInst || /^(instrumental|no[\s_-]?vocals?|other)$/i.test(rawInst))) {
+    return {
+      preset1:   t('ai_karaoke'),
+      preset2:   t('ai_acapella'),
+      legend1:   t('ai_legend_music'),
+      legend2:   t('ai_legend_vocals'),
+      title1:    t('ai_music_title'),
+      sub1:      t('ai_music_sub'),
+      title2:    t('ai_vocals_title'),
+      sub2:      t('ai_vocals_sub'),
+    }
+  }
+
+  const label2 = rawVoc || 'Target Stem'
+  const label1 = rawInst || `No ${label2}`
+  return {
+    preset1: label1,
+    preset2: `${label2} Only`,
+    legend1: label1,
+    legend2: label2,
+    title1:  label1,
+    sub1:    `Without ${label2}`,
+    title2:  label2,
+    sub2:    `Isolated ${label2} Track`,
+  }
+}
+
 export default function StemMixerPlayer({
   instPath,
   vocPath,
@@ -485,6 +525,7 @@ export default function StemMixerPlayer({
   const instUrl = makeUrl(instPath)
   const vocUrl = makeUrl(vocPath)
   const { inst: effInst, voc: effVoc } = getEffectiveVolumes({ instVol, vocVol, instMuted, vocMuted, instSolo, vocSolo })
+  const labels = getStemLabels(instPath, vocPath, t)
 
   return (
     <div className="flex flex-col gap-3">
@@ -513,8 +554,8 @@ export default function StemMixerPlayer({
       {/* Preset Mode Bar */}
       <div className="flex items-center gap-2 flex-wrap">
         {[
-          { id: 'karaoke', label: t('ai_karaoke') },
-          { id: 'acapella', label: t('ai_acapella') },
+          { id: 'karaoke', label: labels.preset1 },
+          { id: 'acapella', label: labels.preset2 },
         ].map(p => (
           <button
             key={p.id}
@@ -573,11 +614,11 @@ export default function StemMixerPlayer({
           <div className="flex items-center gap-3 text-[11.5px] font-medium">
             <span className={`flex items-center gap-1.5 ${effInst > 0 ? 'text-[#1F1547]' : 'text-[#9CA3AF]'}`}>
               <span className="w-2 h-2 rounded-sm" style={{ background: effInst > 0 ? '#10B981' : '#D1D5DB' }} />
-              {t('ai_legend_music')}
+              {labels.legend1}
             </span>
             <span className={`flex items-center gap-1.5 ${effVoc > 0 ? 'text-[#1F1547]' : 'text-[#9CA3AF]'}`}>
               <span className="w-2 h-2 rounded-sm" style={{ background: effVoc > 0 ? '#7C3AED' : '#D1D5DB' }} />
-              {t('ai_legend_vocals')}
+              {labels.legend2}
             </span>
           </div>
         </div>
@@ -588,8 +629,8 @@ export default function StemMixerPlayer({
         {instPath && (
           <div className="flex items-center gap-3 bg-white border border-[#E5E7EB] rounded-xl px-3.5 py-2.5">
             <div className="min-w-[140px]">
-              <div className="text-[13px] font-semibold text-[#1F1547]">{t('ai_music_title')}</div>
-              <div className="text-[11px] text-[#6B7280]">{t('ai_music_sub')}</div>
+              <div className="text-[13px] font-semibold text-[#1F1547]">{labels.title1}</div>
+              <div className="text-[11px] text-[#6B7280]">{labels.sub1}</div>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -652,8 +693,8 @@ export default function StemMixerPlayer({
         {vocPath && (
           <div className="flex items-center gap-3 bg-white border border-[#E5E7EB] rounded-xl px-3.5 py-2.5">
             <div className="min-w-[140px]">
-              <div className="text-[13px] font-semibold text-[#1F1547]">{t('ai_vocals_title')}</div>
-              <div className="text-[11px] text-[#6B7280]">{t('ai_vocals_sub')}</div>
+              <div className="text-[13px] font-semibold text-[#1F1547]">{labels.title2}</div>
+              <div className="text-[11px] text-[#6B7280]">{labels.sub2}</div>
             </div>
 
             <div className="flex items-center gap-1.5">
