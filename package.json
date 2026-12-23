@@ -1,6 +1,7 @@
 {
   "name": "mediaflow",
   "version": "4.1.0",
+  "license": "GPL-3.0",
   "description": "Professional Audio Conversion & Downloader — YouTube, TikTok, SoundCloud to MP3/MP4",
   "main": "electron/main.js",
   "scripts": {
