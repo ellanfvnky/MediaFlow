@@ -60,6 +60,7 @@ const MODEL_REGISTRY = [
     customDownload: {
       ckptUrl: "https://huggingface.co/gilliaan/Stem-Separation-Models/resolve/main/Drums/BandSplitRoformer/gilliaan_bsroformer_drums_v1.ckpt",
       yamlUrl: "https://huggingface.co/gilliaan/Stem-Separation-Models/resolve/main/Drums/BandSplitRoformer/gilliaan_bsroformer_drums_v1.yaml",
+      yamlFilename: "gilliaan_bsroformer_drums_v1.yaml",
     }
   },
   { id: "inst_drums_ft", name: "Demucs v4 (Fine-Tuned)", desc: "Drums, bass, vocals, other", filename: "htdemucs_ft.yaml", expectedSizeMB: 320, category: "Instruments", subcategory: "Drums", backend: "audio-separator", stems: ["Drums", "Other"], enabled: true },
