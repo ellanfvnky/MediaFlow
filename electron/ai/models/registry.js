@@ -46,8 +46,24 @@ const MODEL_REGISTRY = [
   // --- INSTRUMENTS ---
   { id: "inst_bass_a", name: "Kuielab Bass A (MDX)", filename: "kuielab_a_bass.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Bass", backend: "audio-separator", stems: ["Bass", "Other"], enabled: true },
   { id: "inst_bass_b", name: "Kuielab Bass B (MDX)", filename: "kuielab_b_bass.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Bass", backend: "audio-separator", stems: ["Bass", "Other"], enabled: true },
-  { id: "inst_drums_sep", name: "MDX23C DrumSep (aufr33-jarredou)", filename: "MDX23C-DrumSep-aufr33-jarredou.ckpt", expectedSizeMB: 417, category: "Instruments", subcategory: "Drums", backend: "audio-separator", stems: ["Drums", "Other"], enabled: true },
-  { id: "inst_drums_a", name: "Kuielab Drums A (MDX)", filename: "kuielab_a_drums.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Drums", backend: "audio-separator", stems: ["Drums", "Other"], enabled: true },
+  {
+    id: "inst_drums_bsr",
+    name: "BS-RoFormer Drums (gilliaan)",
+    desc: "Drums, other (full mix)",
+    filename: "gilliaan_bsroformer_drums_v1.ckpt",
+    expectedSizeMB: 289,
+    category: "Instruments",
+    subcategory: "Drums",
+    backend: "audio-separator",
+    stems: ["Drums", "Other"],
+    enabled: true,
+    customDownload: {
+      ckptUrl: "https://huggingface.co/gilliaan/Stem-Separation-Models/resolve/main/Drums/BandSplitRoformer/gilliaan_bsroformer_drums_v1.ckpt",
+      yamlUrl: "https://huggingface.co/gilliaan/Stem-Separation-Models/resolve/main/Drums/BandSplitRoformer/gilliaan_bsroformer_drums_v1.yaml",
+    }
+  },
+  { id: "inst_drums_ft", name: "Demucs v4 (Fine-Tuned)", desc: "Drums, bass, vocals, other", filename: "htdemucs_ft.yaml", expectedSizeMB: 320, category: "Instruments", subcategory: "Drums", backend: "audio-separator", stems: ["Drums", "Other"], enabled: true },
+  { id: "inst_drums_a", name: "Kuielab Drums A (MDX)", desc: "Drums, other (fast)", filename: "kuielab_a_drums.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Drums", backend: "audio-separator", stems: ["Drums", "Other"], enabled: true },
   { id: "inst_guitar_sw", name: "BS-RoFormer SW (6-Stem)", filename: "BS-Roformer-SW.ckpt", expectedSizeMB: 667, category: "Instruments", subcategory: "Guitar", backend: "audio-separator", stems: ["Guitar", "Other"], enabled: true },
   { id: "inst_guitar_ht6", name: "HTDemucs 6-Stem", filename: "htdemucs_6s.yaml", expectedSizeMB: 51, category: "Instruments", subcategory: "Guitar", backend: "audio-separator", stems: ["Guitar", "Other"], enabled: true },
   { id: "inst_piano_sw", name: "BS-RoFormer SW (6-Stem)", filename: "BS-Roformer-SW.ckpt", expectedSizeMB: 667, category: "Instruments", subcategory: "Piano", backend: "audio-separator", stems: ["Piano", "Other"], enabled: true },
