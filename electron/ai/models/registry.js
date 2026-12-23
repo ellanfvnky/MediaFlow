@@ -44,8 +44,26 @@ const MODEL_REGISTRY = [
   { id: "vocal_isolate_bv", name: "UVR-BVE 4B", filename: "UVR-BVE-4B_SN-44100-2.pth", expectedSizeMB: 214, category: "Vocals", subcategory: "Isolate b.v.", backend: "audio-separator", stems: ["Vocals", "Instrumental"], enabled: true },
 
   // --- INSTRUMENTS ---
-  { id: "inst_bass_a", name: "Kuielab Bass A (MDX)", filename: "kuielab_a_bass.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Bass", backend: "audio-separator", stems: ["Bass", "Other"], enabled: true },
-  { id: "inst_bass_b", name: "Kuielab Bass B (MDX)", filename: "kuielab_b_bass.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Bass", backend: "audio-separator", stems: ["Bass", "Other"], enabled: true },
+  {
+    id: "inst_bass_bsr",
+    name: "BS-RoFormer Bass (Xlancer)",
+    desc: "Bass, other (new model)",
+    filename: "bs_bass_xlancer.ckpt",
+    expectedSizeMB: 195,
+    category: "Instruments",
+    subcategory: "Bass",
+    backend: "audio-separator",
+    stems: ["Bass", "Other"],
+    enabled: true,
+    customDownload: {
+      ckptUrl: "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_bass_xlancer.ckpt",
+      yamlUrl: "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_bass_xlancer_config.yaml",
+      yamlFilename: "bs_bass_xlancer_config.yaml",
+    }
+  },
+  { id: "inst_bass_ft", name: "Demucs v4 (Fine-Tuned)", desc: "Bass, drums, vocals, other", filename: "htdemucs_ft.yaml", expectedSizeMB: 320, category: "Instruments", subcategory: "Bass", backend: "audio-separator", stems: ["Bass", "Other"], enabled: true },
+  { id: "inst_bass_a", name: "Kuielab Bass A (MDX)", desc: "Bass, other (fast)", filename: "kuielab_a_bass.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Bass", backend: "audio-separator", stems: ["Bass", "Other"], enabled: true },
+  { id: "inst_bass_b", name: "Kuielab Bass B (MDX)", desc: "Bass, other (fast)", filename: "kuielab_b_bass.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Bass", backend: "audio-separator", stems: ["Bass", "Other"], enabled: true },
   {
     id: "inst_drums_bsr",
     name: "BS-RoFormer Drums (gilliaan)",
@@ -65,8 +83,25 @@ const MODEL_REGISTRY = [
   },
   { id: "inst_drums_ft", name: "Demucs v4 (Fine-Tuned)", desc: "Drums, bass, vocals, other", filename: "htdemucs_ft.yaml", expectedSizeMB: 320, category: "Instruments", subcategory: "Drums", backend: "audio-separator", stems: ["Drums", "Other"], enabled: true },
   { id: "inst_drums_a", name: "Kuielab Drums A (MDX)", desc: "Drums, other (fast)", filename: "kuielab_a_drums.onnx", expectedSizeMB: 28, category: "Instruments", subcategory: "Drums", backend: "audio-separator", stems: ["Drums", "Other"], enabled: true },
-  { id: "inst_guitar_sw", name: "BS-RoFormer SW (6-Stem)", filename: "BS-Roformer-SW.ckpt", expectedSizeMB: 667, category: "Instruments", subcategory: "Guitar", backend: "audio-separator", stems: ["Guitar", "Other"], enabled: true },
-  { id: "inst_guitar_ht6", name: "HTDemucs 6-Stem", filename: "htdemucs_6s.yaml", expectedSizeMB: 51, category: "Instruments", subcategory: "Guitar", backend: "audio-separator", stems: ["Guitar", "Other"], enabled: true },
+  {
+    id: "inst_guitar_mel",
+    name: "Mel-RoFormer Guitar (becruily)",
+    desc: "Guitar, other (new model)",
+    filename: "becruily_guitar.ckpt",
+    expectedSizeMB: 43,
+    category: "Instruments",
+    subcategory: "Guitar",
+    backend: "audio-separator",
+    stems: ["Guitar", "Other"],
+    enabled: true,
+    customDownload: {
+      ckptUrl: "https://huggingface.co/becruily/mel-band-roformer-guitar/resolve/main/becruily_guitar.ckpt",
+      yamlUrl: "https://huggingface.co/becruily/mel-band-roformer-guitar/resolve/main/config_guitar_becruily.yaml",
+      yamlFilename: "config_guitar_becruily.yaml",
+    }
+  },
+  { id: "inst_guitar_sw", name: "BS-RoFormer SW (6-Stem)", desc: "Guitar, vocals, drums, bass, piano, other", filename: "BS-Roformer-SW.ckpt", expectedSizeMB: 667, category: "Instruments", subcategory: "Guitar", backend: "audio-separator", stems: ["Guitar", "Other"], enabled: true },
+  { id: "inst_guitar_ht6", name: "Demucs v4 (6-Stem)", desc: "Guitar, vocals, drums, bass, piano, other", filename: "htdemucs_6s.yaml", expectedSizeMB: 51, category: "Instruments", subcategory: "Guitar", backend: "audio-separator", stems: ["Guitar", "Other"], enabled: true },
   { id: "inst_piano_sw", name: "BS-RoFormer SW (6-Stem)", filename: "BS-Roformer-SW.ckpt", expectedSizeMB: 667, category: "Instruments", subcategory: "Piano", backend: "audio-separator", stems: ["Piano", "Other"], enabled: true },
   { id: "inst_piano_ht6", name: "HTDemucs 6-Stem", filename: "htdemucs_6s.yaml", expectedSizeMB: 51, category: "Instruments", subcategory: "Piano", backend: "audio-separator", stems: ["Piano", "Other"], enabled: true },
   {
@@ -94,10 +129,44 @@ const MODEL_REGISTRY = [
   { id: "inst_wind", name: "UVR Wind / Saxophone (17_HP)", filename: "17_HP-Wind_Inst-UVR.pth", expectedSizeMB: 213, category: "Instruments", subcategory: "Wind", backend: "audio-separator", stems: ["Wind", "Other"], enabled: true },
 
   // --- ENHANCEMENT ---
-  { id: "enh_dereverb_anvuew", name: "Mel-RoFormer De-Reverb (anvuew)", desc: "Clean, Reverb", filename: "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt", expectedSizeMB: 871, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Reverb"], enabled: true },
+  {
+    id: "enh_dereverb_bs_anvuew",
+    name: "BS-RoFormer De-Reverb (anvuew)",
+    desc: "New model • Clean, Reverb",
+    filename: "dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt",
+    expectedSizeMB: 195,
+    category: "Enhancement",
+    subcategory: "De-echo / de-reverb",
+    backend: "audio-separator",
+    stems: ["Clean", "Reverb"],
+    enabled: true,
+    customDownload: {
+      ckptUrl: "https://huggingface.co/anvuew/dereverb_bs_roformer/resolve/main/dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt",
+      yamlUrl: "https://huggingface.co/anvuew/dereverb_bs_roformer/resolve/main/config.yaml",
+      yamlFilename: "dereverb_bs_roformer_anvuew.yaml",
+    }
+  },
+  {
+    id: "enh_dereverb_room_anvuew",
+    name: "De-Reverb Room (anvuew)",
+    desc: "Room reverb removal • Clean, Reverb",
+    filename: "dereverb_room_anvuew_sdr_13.7432.ckpt",
+    expectedSizeMB: 113,
+    category: "Enhancement",
+    subcategory: "De-echo / de-reverb",
+    backend: "audio-separator",
+    stems: ["Clean", "Reverb"],
+    enabled: true,
+    customDownload: {
+      ckptUrl: "https://huggingface.co/anvuew/dereverb_room/resolve/main/dereverb_room_anvuew_sdr_13.7432.ckpt",
+      yamlUrl: "https://huggingface.co/anvuew/dereverb_room/resolve/main/dereverb_room_anvuew.yaml",
+      yamlFilename: "dereverb_room_anvuew.yaml",
+    }
+  },
+  { id: "enh_dereverb_sucial", name: "De-Reverb & De-Echo V2 (Sucial)", desc: "Remove reverb and echo from vocals", filename: "dereverb-echo_mel_band_roformer_sdr_13.4843_v2.ckpt", expectedSizeMB: 435, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Echo"], enabled: true },
+  { id: "enh_dereverb_anvuew", name: "Mel-RoFormer De-Reverb (anvuew)", desc: "Remove reverb from vocals", filename: "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt", expectedSizeMB: 871, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Reverb"], enabled: true },
   { id: "enh_dereverb_anvuew_la", name: "Mel-RoFormer De-Reverb LA (anvuew)", desc: "Less Aggressive • Clean, Reverb", filename: "dereverb_mel_band_roformer_less_aggressive_anvuew_sdr_18.8050.ckpt", expectedSizeMB: 871, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Reverb"], enabled: true },
   { id: "enh_dereverb_anvuew_mono", name: "Mel-RoFormer De-Reverb Mono (anvuew)", desc: "Mono • Clean, Reverb", filename: "dereverb_mel_band_roformer_mono_anvuew.ckpt", expectedSizeMB: 871, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Reverb"], enabled: true },
-  { id: "enh_dereverb_sucial", name: "Mel-RoFormer De-Reverb-Echo V2 (Sucial)", desc: "Clean, Echo/Reverb", filename: "dereverb-echo_mel_band_roformer_sdr_13.4843_v2.ckpt", expectedSizeMB: 435, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Echo"], enabled: true },
   { id: "enh_dereverb_fused", name: "Mel-RoFormer De-Reverb-Echo Fused (Sucial)", desc: "Fused • Clean, Echo/Reverb", filename: "dereverb_echo_mbr_fused.ckpt", expectedSizeMB: 435, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Echo"], enabled: true },
   { id: "enh_dereverb_big", name: "Mel-RoFormer De-Reverb Big (Sucial)", desc: "Big • Clean, Reverb", filename: "dereverb_big_mbr_ep_362.ckpt", expectedSizeMB: 435, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Reverb"], enabled: true },
   { id: "enh_dereverb_bs", name: "BS-RoFormer De-Reverb", desc: "Clean, Reverb", filename: "deverb_bs_roformer_8_384dim_10depth.ckpt", expectedSizeMB: 345, category: "Enhancement", subcategory: "De-echo / de-reverb", backend: "audio-separator", stems: ["Clean", "Reverb"], enabled: true },
