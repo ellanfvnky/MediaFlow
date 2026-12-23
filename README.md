@@ -46,7 +46,8 @@
 
 ## Screenshots
 
-> Add your latest v4.1.0 screenshots here (or drop them in `docs/screenshots/`).
+<img width="1200" height="820" alt="Screenshot 2026-12-23 171910" src="https://github.com/user-attachments/assets/86ee681a-911c-4bc0-997e-0bcb062d7c36" />
+
 
 ---
 
