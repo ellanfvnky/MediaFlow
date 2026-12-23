@@ -3,7 +3,7 @@
   <h1>MediaFlow</h1>
   <p><strong>Desktop Media Downloader &amp; AI Audio Workstation</strong></p>
   <p>
-    Download from YouTube, TikTok, SoundCloud, and Spotify â€” plus isolate vocals/stems with 56 AI models, convert audio formats, edit ID3 metadata, and trim audio in one clean desktop app.
+    Download from YouTube, TikTok, SoundCloud, and Spotify, plus isolate vocals and stems with 56 AI models, convert audio formats, edit ID3 metadata, and trim audio in one clean desktop app.
   </p>
 
   <p>
@@ -21,9 +21,9 @@
 
   <p>
     <a href="https://github.com/ellanfvnky/MediaFlow/releases/latest"><strong>Download Latest Installer (.exe)</strong></a>
-    &nbsp;Â·&nbsp;
+    &nbsp;&middot;&nbsp;
     <a href="https://github.com/ellanfvnky/MediaFlow/issues/new?labels=bug">Report a Bug</a>
-    &nbsp;Â·&nbsp;
+    &nbsp;&middot;&nbsp;
     <a href="#development">Build from Source</a>
   </p>
 </div>
@@ -32,22 +32,21 @@
 
 ## Features
 
-- **Multi-Platform Downloader** â€” Download audio (`MP3` up to 320 kbps), video (`MP4` up to 4K 2160p), or cover `Artwork` from **YouTube**, **TikTok**, **SoundCloud**, and **Spotify** (with automatic ID3 metadata & high-res cover art embedding).
-- **AI Stem Separator (56 Models)** â€” Local, offline vocal & instrument separation powered by `audio-separator` with **Mel-Band RoFormer Deux** as default, lossless **WAV / FLAC / MP3** output, and a unified 2-layer waveform mixer with DAW-style **Solo / Mute** and **Karaoke / Acapella** presets.
-- **Audio Format Converter** â€” Convert local audio/video files to `WAV`, `FLAC`, `MP3`, `AAC`, `OGG`, or `OPUS` with bit-depth and bitrate presets.
-- **ID3 Metadata Editor** â€” Automatically reads existing tags & embedded cover art on file drop, and lets you edit Title, Artist, Album, Year, Track, Disc, Genre, Composer, Comment, and custom cover art.
-- **Visual Audio Trimmer** â€” Real waveform timeline with draggable start/end handles, live preview playback, and Fade-In / Fade-Out support.
-- **Chord Finder** â€” Search and view guitar/piano song chords directly inside the app.
-- **Smart File Library & Activity History** â€” Dedicated auto-saved folders per tool (`Audio Converter`, `AI Stems`, `Metadata`, `Trimmed`), instant file refresh, and unified Activity History.
-- **4 Languages** â€” Full interface localization in **English**, **Indonesia**, **EspaÃ±ol**, and **æ—¥æœ¬èªž**.
-- **In-App Auto-Updater** â€” Automatic update checks via GitHub Releases with live download progress and one-click **Restart & Install**, plus daily background `yt-dlp` updates.
+- **Multi-Platform Downloader:** Download audio (`MP3` up to 320 kbps), video (`MP4` up to 4K 2160p), or cover `Artwork` from **YouTube**, **TikTok**, **SoundCloud**, and **Spotify** (with automatic ID3 metadata & high-res cover art embedding).
+- **AI Stem Separator (56 Models):** Local, offline vocal & instrument separation powered by `audio-separator` with **Mel-Band RoFormer Deux** as default, lossless **WAV / FLAC / MP3** output, and a unified 2-layer waveform mixer with DAW-style **Solo / Mute** and **Karaoke / Acapella** presets.
+- **Audio Format Converter:** Convert local audio/video files to `WAV`, `FLAC`, `MP3`, `AAC`, `OGG`, or `OPUS` with bit-depth and bitrate presets.
+- **ID3 Metadata Editor:** Automatically reads existing tags & embedded cover art on file drop, and lets you edit Title, Artist, Album, Year, Track, Disc, Genre, Composer, Comment, and custom cover art.
+- **Visual Audio Trimmer:** Real waveform timeline with draggable start/end handles, live preview playback, and Fade-In / Fade-Out support.
+- **Chord Finder:** Search and view guitar/piano song chords directly inside the app.
+- **Smart File Library & Activity History:** Dedicated auto-saved folders per tool (`Audio Converter`, `AI Stems`, `Metadata`, `Trimmed`), instant file refresh, and unified Activity History.
+- **4 Languages:** Full interface localization in **English**, **Indonesia**, **Español**, and **日本語**.
+- **In-App Auto-Updater:** Automatic update checks via GitHub Releases with live download progress and one-click **Restart & Install**, plus daily background `yt-dlp` updates.
 
 ---
 
 ## Screenshots
 
-<img width="1200" height="820" alt="Screenshot 2026-12-23 171910" src="https://github.com/user-attachments/assets/86ee681a-911c-4bc0-997e-0bcb062d7c36" />
-
+<img width="1200" height="820" alt="MediaFlow v4.1.0" src="https://github.com/user-attachments/assets/86ee681a-911c-4bc0-997e-0bcb062d7c36" />
 
 ---
 
